@@ -1,5 +1,16 @@
 <?php
 
+/*
+| Server-side broadcasting talks to the Reverb container directly. Browser
+| clients authenticate against the public endpoint via VITE_REVERB_*, so a
+| restarting proxy or edge can no longer fail queued broadcasts.
+*/
+$reverbInternalHost = env('REVERB_SERVER_HOST');
+
+$reverbHost = $reverbInternalHost ?: env('REVERB_HOST');
+$reverbPort = $reverbInternalHost ? env('REVERB_SERVER_PORT', 8080) : env('REVERB_PORT', 443);
+$reverbScheme = $reverbInternalHost ? env('REVERB_SERVER_SCHEME', 'http') : env('REVERB_SCHEME', 'https');
+
 return [
 
     /*
@@ -35,10 +46,10 @@ return [
             'secret' => env('REVERB_APP_SECRET'),
             'app_id' => env('REVERB_APP_ID'),
             'options' => [
-                'host' => env('REVERB_HOST'),
-                'port' => env('REVERB_PORT', 443),
-                'scheme' => env('REVERB_SCHEME', 'https'),
-                'useTLS' => env('REVERB_SCHEME', 'https') === 'https',
+                'host' => $reverbHost,
+                'port' => $reverbPort,
+                'scheme' => $reverbScheme,
+                'useTLS' => $reverbScheme === 'https',
             ],
             'client_options' => [
                 // Guzzle client options: https://docs.guzzlephp.org/en/stable/request-options.html
