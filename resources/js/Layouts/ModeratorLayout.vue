@@ -71,6 +71,10 @@ const bottomNav = computed({
             return "quotes";
         }
 
+        if (currentRoute.value?.includes("events")) {
+            return "events";
+        }
+
         return null;
     },
     set: (v) => {
@@ -88,6 +92,10 @@ const bottomNav = computed({
 
         if (v === "quotes") {
             return router.get(route("quotes.index"));
+        }
+
+        if (v === "events") {
+            return router.get(route("events.index"));
         }
     },
 });
