@@ -29,8 +29,8 @@ return [
     'servers' => [
 
         'reverb' => [
-            'host' => env('REVERB_HOST', '0.0.0.0'),
-            'port' => env('REVERB_PORT', 8080),
+            'host' => env('REVERB_BIND_HOST', '0.0.0.0'),
+            'port' => env('REVERB_BIND_PORT', 8080),
             'path' => env('REVERB_PATH', ''),
             'hostname' => env('REVERB_HOST'),
             'options' => [
